@@ -179,4 +179,14 @@ def get_file(filename: str):
     path = (OUTPUTS / Path(filename).name).resolve()
     if not path.exists() or path.parent != OUTPUTS.resolve():
         raise HTTPException(404, "File not found.")
-    return FileResponse(path, filename=path.name)
+    return FileResponse(path, filename=path.name)@app.get("/")
+def home():
+    return FileResponse(BASE / "index.html")
+
+@app.get("/style.css")
+def css():
+    return FileResponse(BASE / "style.css", media_type="text/css")
+
+@app.get("/app.js")
+def javascript():
+    return FileResponse(BASE / "app.js", media_type="application/javascript")
