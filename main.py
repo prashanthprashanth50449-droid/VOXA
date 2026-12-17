@@ -179,7 +179,9 @@ def get_file(filename: str):
     path = (OUTPUTS / Path(filename).name).resolve()
     if not path.exists() or path.parent != OUTPUTS.resolve():
         raise HTTPException(404, "File not found.")
-return FileResponse(path, filename=path.name)
+    return FileResponse(path, filename=path.name)
+
+
 @app.get("/")
 def home():
     return FileResponse(BASE / "index.html")
