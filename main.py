@@ -75,7 +75,7 @@ def transcribe(audio_path: Path, source_language: str):
     except ImportError:
         raise RuntimeError("Install backend requirements to enable Whisper transcription.")
     # "small" is a practical prototype default; first run downloads model weights.
-    model = WhisperModel("small", device="cpu", compute_type="int8")
+    model = WhisperModel("tiny", device="cpu", compute_type="int8")
     lang = None if source_language == "auto" else source_language
     segments, info = model.transcribe(str(audio_path), language=lang, vad_filter=True)
     rows = []
