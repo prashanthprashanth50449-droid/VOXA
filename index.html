@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VOXA — AI Movie Translator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">V</span> VOXA</a>
+    <span class="tag">AI MOVIE TRANSLATOR</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">YOUR MOVIES. YOUR LANGUAGE.</div>
+      <h1>Every story,<br><span>in your language.</span></h1>
+      <p>Upload a video and create translated subtitles and AI-dubbed audio.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading"><div><span class="step">01</span><h2>Choose your video</h2></div><span class="muted">MP4 · MOV · MKV · WEBM</span></div>
+      <label class="dropzone" for="videoFile" id="dropzone">
+        <div class="upload-icon">↑</div>
+        <strong>Drop your video here</strong>
+        <span>or <u>browse files</u> on your device</span>
+        <small>Prototype limit: 2 GB</small>
+      </label>
+      <input id="videoFile" type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/webm,video/*" hidden>
+      <div class="file-info" id="fileInfo" hidden></div>
+
+      <div class="section-heading language-heading"><div><span class="step">02</span><h2>Choose languages</h2></div></div>
+      <div class="language-grid">
+        <label>Original language
+          <select id="sourceLanguage">
+            <option value="auto">Auto detect</option><option value="en">English</option><option value="hi">Hindi</option>
+            <option value="te">Telugu</option><option value="ta">Tamil</option><option value="kn">Kannada</option>
+            <option value="ml">Malayalam</option><option value="ja">Japanese</option><option value="ko">Korean</option>
+            <option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option>
+          </select>
+        </label>
+        <label>Translate into
+          <select id="targetLanguage">
+            <option value="te" selected>Telugu</option><option value="hi">Hindi</option><option value="en">English</option>
+            <option value="ta">Tamil</option><option value="kn">Kannada</option><option value="ml">Malayalam</option>
+            <option value="ja">Japanese</option><option value="ko">Korean</option><option value="es">Spanish</option>
+            <option value="fr">French</option><option value="de">German</option><option value="zh-CN">Chinese</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="section-heading output-heading"><div><span class="step">03</span><h2>Choose your output</h2></div></div>
+      <div class="output-options">
+        <label class="option selected"><input type="radio" name="output" value="both" checked><span class="option-icon">CC</span><span><b>Subtitles + dubbing</b><small>Get both translated captions and voice</small></span><span class="check">✓</span></label>
+        <label class="option"><input type="radio" name="output" value="subtitles"><span class="option-icon">文</span><span><b>Subtitles only</b><small>Download an SRT subtitle file</small></span></label>
+        <label class="option"><input type="radio" name="output" value="audio"><span class="option-icon">♫</span><span><b>Dubbed audio only</b><small>Generate a translated voice track</small></span></label>
+      </div>
+      <button id="startBtn" class="primary" disabled>Translate my video <span>→</span></button>
+      <div class="status" id="status" role="status">Choose a video to get started.</div>
+      <div id="results" class="results" hidden></div>
+    </section>
+    <footer>VOXA · A prototype for accessible, multilingual entertainment.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
