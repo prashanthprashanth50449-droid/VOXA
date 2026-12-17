@@ -1,4 +1,4 @@
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "";
 const fileInput = document.getElementById("videoFile");
 const dropzone = document.getElementById("dropzone");
 const fileInfo = document.getElementById("fileInfo");
