@@ -125,10 +125,33 @@ async def process_video(req: ProcessRequest):
         rows, detected = transcribe(audio, job["source_language"])
         job["detected_language"] = detected
 
-        translated_rows = []
-        for row in rows:
-            translated = translate_text(row["text"], job["target_language"])
-            translated_rows.append({**row, "translated": translated})
+        
+translated_rows = []
+from deep_translator import GoogleTranslator
+
+translator = GoogleTranslator(
+    source="auto",
+    target=job["target_language"]
+)
+
+for start in range(0, len(rows), 4):
+    batch_rows = rows[start:start + 4]
+    batch_texts = [row["text"] for row in batch_rows]
+
+    batch_translations = translator.translate_batch(batch_texts)
+
+    if len(batch_translations) != len(batch_rows):
+        raise RuntimeError("Translation count mismatch.")
+
+    for row, translated in zip(batch_rows, batch_translations):
+        translated_rows.append({
+            **row,
+            "translated": translated
+        })
+
+    if start + 4 < len(rows):
+        await asyncio.sleep(1.1)
+        
 
         srt_path = OUTPUTS / f"{req.job_id}.srt"
         with srt_path.open("w", encoding="utf-8") as f:
