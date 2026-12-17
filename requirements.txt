@@ -4,3 +4,4 @@ python-multipart
 faster-whisper
 deep-translator
 edge-tts
+av<19
